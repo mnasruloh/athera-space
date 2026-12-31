@@ -2,14 +2,7 @@
 
 @theme inline {
   --color-cream: #f6eee3;
-  --color-cream-soft: #fbf7f1;
-  --color-cream-deep: #ecdfcf;
   --color-espresso: #2b160a;
-  --color-espresso-light: #4a2c18;
-  --color-caramel: #b9794a;
-  --color-caramel-dark: #8d5932;
-  --color-maroon: #6b2d2b;
-  --color-maroon-dark: #52201f;
 
   --font-display: var(--font-fredoka);
   --font-sans: var(--font-jakarta);
@@ -20,11 +13,12 @@
 
 :root {
   color-scheme: light;
+  --navbar-height: 75px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: var(--navbar-height);
 }
 
 body {
@@ -32,14 +26,22 @@ body {
   background-color: #f6eee3;
   color: #2b160a;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
+@media (min-width: 1024px) {
+  body {
+    font-size: 18px;
+  }
+}
+
 ::selection {
-  background-color: #b9794a;
-  color: #fbf7f1;
+  background-color: #2b160a;
+  color: #f6eee3;
 }
 
 a,
@@ -59,6 +61,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
+
 .paper-grain {
   position: relative;
   isolation: isolate;
@@ -75,9 +78,71 @@ button:disabled {
   background-size: 7px 7px;
 }
 
-.paper-grain-dark::before {
-  opacity: 0.24;
-  background-image: radial-gradient(rgba(251, 247, 241, 0.18) 0.6px, transparent 0.6px);
+html:has(.home-intro[open]) {
+  overflow: hidden;
+}
+
+.home-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background-color: var(--color-cream);
+  outline: none;
+}
+
+.home-intro[open] {
+  --intro-fade-duration: 180ms;
+  --intro-credit-duration: 200ms;
+  --intro-wordmark-duration: calc(var(--intro-logo-duration) - var(--intro-credit-duration));
+  --intro-fade-start: calc(var(--intro-logo-duration) + var(--intro-progress-duration) - var(--intro-fade-duration));
+  animation: home-intro-out var(--intro-fade-duration) ease-in var(--intro-fade-start) both;
+}
+
+.home-intro::backdrop {
+  background-color: transparent;
+}
+
+.home-intro[open] .home-intro-wordmark {
+  animation: home-intro-wordmark var(--intro-wordmark-duration) linear both;
+}
+
+.home-intro-credit {
+  clip-path: inset(74% 0 0);
+}
+
+.home-intro[open] .home-intro-credit {
+  animation: letter-reveal var(--intro-credit-duration) ease-out var(--intro-wordmark-duration) both;
+}
+
+.home-intro[open] .home-intro-track {
+  animation: letter-reveal 180ms ease-out var(--intro-logo-duration) both;
+}
+
+.home-intro[open] .home-intro-line {
+  animation: home-intro-line var(--intro-progress-duration) linear var(--intro-logo-duration) both;
+}
+
+@keyframes home-intro-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Each pause lands in the space between letters in logo-athera.png. */
+@keyframes home-intro-wordmark {
+  0% { clip-path: inset(0 100% 26% 0); }
+  13%, 16% { clip-path: inset(0 81% 26% 0); }
+  29%, 32% { clip-path: inset(0 68% 26% 0); }
+  45%, 48% { clip-path: inset(0 50% 26% 0); }
+  61%, 64% { clip-path: inset(0 30% 26% 0); }
+  77%, 80% { clip-path: inset(0 18% 26% 0); }
+  96%, 100% { clip-path: inset(0 0 26% 0); }
+}
+
+@keyframes home-intro-out {
+  to { opacity: 0; }
 }
 
 .text-balance {
@@ -95,6 +160,20 @@ button:disabled {
   to {
     transform: translateY(0);
   }
+}
+
+@keyframes letter-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.letter-reveal {
+  opacity: 0;
+  animation: letter-reveal 0.36s ease-out both;
 }
 
 @supports (animation-timeline: view()) {
@@ -186,6 +265,15 @@ button:disabled {
     transform: none;
   }
 
+  .letter-reveal {
+    animation: none;
+    opacity: 1;
+  }
+
+  .carousel-enter {
+    animation: none;
+  }
+
   .marquee-track,
   .float-slow,
   .float-slower,
@@ -194,3 +282,19 @@ button:disabled {
     animation: none;
   }
 }
+
+@keyframes carousel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carousel-enter {
+  animation: carousel-in 0.45s ease-out both;
+}
+

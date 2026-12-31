@@ -10,7 +10,6 @@ export function buildReservationMessage(values: ReservationMessageInput): string
     "Halo Admin Athera Space, saya ingin reservasi tempat.",
     "",
     `Nama: ${values.nama}`,
-    `No. WhatsApp: ${values.whatsapp}`,
     `Tanggal: ${formatDateLong(values.tanggal)}`,
     `Jam: ${values.jam} WIB`,
     `Jumlah orang: ${values.jumlahOrang} orang`,

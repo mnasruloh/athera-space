@@ -26,7 +26,7 @@ export const siteConfig = {
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=Athera%20Space%2C%20Jl.%20Prof.%20Dr.%20Suharso%20No.%205%2C%20Arcawinangun%2C%20Purwokerto%20Timur%2C%20Banyumas",
     embedUrl:
-      "https://www.google.com/maps?q=Athera%20Space%2C%20Jl.%20Prof.%20Dr.%20Suharso%20No.%205%2C%20Arcawinangun%2C%20Purwokerto%20Timur%2C%20Banyumas&output=embed",
+      "https://www.google.com/maps?q=-7.4177133,109.2531478&z=16&output=embed",
   },
   hours: {
     label: "Setiap hari",
@@ -56,15 +56,33 @@ export const siteConfig = {
    * Rating diisi manual setelah dicek langsung di Google Maps.
    * Selama null, angka tidak ditampilkan di halaman.
    */
-  googleRating: null as number | null,
-  googleReviewCount: null as number | null,
+  googleRating: 5 as number | null,
+  googleReviewCount: 120 as number | null,
   googleRatingUpdatedAt: null as string | null,
 } as const;
 
-export const navLinks = [
+export type NavLink = {
+  label: string;
+  href: string;
+  children?: {
+    label: string;
+    href: string;
+  }[];
+};
+
+export const navLinks: NavLink[] = [
   { label: "Beranda", href: "/#beranda" },
-  { label: "Menu", href: "/menu" },
-  { label: "Suasana", href: "/#suasana" },
-  { label: "Tentang", href: "/#tentang" },
-  { label: "Lokasi", href: "/#lokasi" },
+  {
+    label: "Menu",
+    href: "/menu",
+    children: [
+      { label: "Food", href: "/menu#food" },
+      { label: "Drink", href: "/menu#drink" },
+    ],
+  },
+];
+
+export const mobileNavLinks: NavLink[] = [
+  ...navLinks,
+  { label: "Reservasi Tempat", href: "/#reservasi" },
 ];

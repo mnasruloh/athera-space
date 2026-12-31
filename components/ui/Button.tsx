@@ -17,25 +17,25 @@ type ButtonStyleOptions = {
 };
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-55";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-55";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-maroon text-cream-soft shadow-[0_16px_35px_-16px_rgba(107,45,43,0.75)] hover:-translate-y-0.5 hover:bg-maroon-dark",
+    "bg-espresso text-cream shadow-[0_10px_22px_-12px_rgba(43,22,10,0.38)] hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--color-espresso)_88%,var(--color-cream))]",
   secondary:
-    "bg-espresso text-cream-soft shadow-[0_16px_35px_-18px_rgba(43,22,10,0.8)] hover:-translate-y-0.5 hover:bg-espresso-light",
+    "border border-espresso/15 bg-cream text-espresso shadow-[0_16px_35px_-18px_rgba(43,22,10,0.35)] hover:-translate-y-0.5 hover:bg-white",
   outline:
-    "border border-espresso/25 bg-cream-soft/40 text-espresso hover:-translate-y-0.5 hover:border-espresso/45 hover:bg-cream-soft",
+    "border border-espresso/25 bg-transparent text-espresso hover:-translate-y-0.5 hover:border-espresso/50 hover:bg-white",
   light:
-    "bg-cream-soft text-espresso shadow-[0_16px_35px_-18px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 hover:bg-white",
+    "bg-cream text-espresso shadow-[0_16px_35px_-18px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 hover:bg-white",
   outlineLight:
-    "border border-cream-soft/35 bg-transparent text-cream-soft hover:-translate-y-0.5 hover:border-cream-soft/70 hover:bg-cream-soft/10",
+    "border border-cream/35 bg-transparent text-cream hover:-translate-y-0.5 hover:border-cream/70 hover:bg-cream/10",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-6 py-3.5 text-base",
+  sm: "px-4 py-2 text-[14px] lg:text-[16px]",
+  md: "px-5 py-2.5 text-[14px] lg:text-[16px]",
+  lg: "px-6 py-3.5 text-[14px] lg:text-[16px]",
 };
 
 export function buttonStyles({

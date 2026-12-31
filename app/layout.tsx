@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
+import { HomeIntro } from "@/components/layout/HomeIntro";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/images/brand/logo.png",
+        url: "/images/brand/logo-athera.png",
         width: 1400,
         height: 465,
         alt: "Athera Space by TemanNongkrong",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Athera Space — Ruang hangat di Purwokerto",
     description: siteConfig.description,
-    images: ["/images/brand/logo.png"],
+    images: ["/images/brand/logo-athera.png"],
   },
   robots: {
     index: true,
@@ -75,7 +76,7 @@ const jsonLd = {
   name: siteConfig.name,
   alternateName: "athera by TemanNongkrong",
   description: siteConfig.description,
-  image: `${siteConfig.siteUrl}/images/brand/logo.png`,
+  image: `${siteConfig.siteUrl}/images/brand/logo-athera.png`,
   url: siteConfig.siteUrl,
   telephone: "+628164222292",
   priceRange: "Rp",
@@ -122,10 +123,11 @@ export default function RootLayout({
       <body>
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream-soft"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-espresso focus:px-5 focus:py-3 focus:text-[14px] focus:font-semibold focus:text-cream lg:focus:text-[16px]"
         >
           Lewati ke konten
         </a>
+        <HomeIntro />
         {children}
         <script
           type="application/ld+json"
@@ -135,3 +137,4 @@ export default function RootLayout({
     </html>
   );
 }
+

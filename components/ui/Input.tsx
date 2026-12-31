@@ -7,7 +7,10 @@ import type {
 import { cn } from "@/lib/format";
 
 const fieldBase =
-  "w-full rounded-2xl border border-espresso/15 bg-cream-soft px-4 py-3 text-sm text-espresso shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] outline-none transition placeholder:text-espresso/38 focus:border-caramel focus:ring-4 focus:ring-caramel/15 disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-maroon aria-[invalid=true]:ring-maroon/10";
+  "w-full rounded-2xl border border-espresso/25 bg-white px-4 py-2 text-[14px] leading-6 text-espresso outline-none transition placeholder:text-espresso/60 hover:border-espresso/55 focus:border-espresso/65 focus:ring-2 focus:ring-espresso/15 disabled:cursor-not-allowed disabled:opacity-60 lg:text-[16px] lg:leading-7";
+
+const fieldNoteClass = "text-[14px] leading-5 lg:text-[16px] lg:leading-6";
+const fieldErrorClass = cn(fieldNoteClass, "font-normal text-[#ff0000]");
 
 type FieldProps = {
   id: string;
@@ -29,25 +32,32 @@ export function Field({
   children,
 }: FieldProps) {
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn("space-y-1", className)}>
       <label
         htmlFor={id}
-        className="flex items-center justify-between gap-3 text-sm font-semibold text-espresso"
+        className="flex items-center justify-between gap-3 text-[14px] font-semibold text-espresso lg:text-[16px]"
       >
-        <span>{label}</span>
+        <span>
+          {label}
+          {optional ? null : (
+            <span aria-hidden="true" className={cn(fieldErrorClass, "ml-0.5")}>
+              *
+            </span>
+          )}
+        </span>
         {optional ? (
-          <span className="text-xs font-medium text-espresso/45">
+          <span className={cn(fieldNoteClass, "font-medium text-espresso/60")}>
             opsional
           </span>
         ) : null}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs font-medium text-maroon">
+        <p id={`${id}-error`} role="alert" className={fieldErrorClass}>
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs leading-5 text-espresso/55">
+        <p id={`${id}-hint`} className="text-[14px] leading-5 text-espresso/65 lg:text-[16px] lg:leading-6">
           {hint}
         </p>
       ) : null}
@@ -67,7 +77,7 @@ type TextareaProps = ComponentPropsWithRef<"textarea"> &
 export function Textarea({ className, ...props }: TextareaProps) {
   return (
     <textarea
-      className={cn(fieldBase, "min-h-28 resize-y", className)}
+      className={cn(fieldBase, "min-h-20 resize-y", className)}
       {...props}
     />
   );

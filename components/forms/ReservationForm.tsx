@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { ArrowUpRight, Send } from "lucide-react";
+import { useForm, useWatch } from "react-hook-form";
+import { RiArrowRightUpLine, RiCalendarEventLine, RiSendPlaneLine, RiTimeLine } from "@remixicon/react";
 import { siteConfig } from "@/data/site";
-import { getTodayInputValue } from "@/lib/format";
+import { formatDateShort, getTodayInputValue } from "@/lib/format";
 import { reservationSchema, type ReservationValues } from "@/lib/schemas";
 import { buildReservationMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/Input";
 
-export function ReservationForm() {
+export function ReservationForm({ hours, start }: { hours: { opens: string; closes: string }; start: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState<string | null>(null);
 
@@ -25,18 +25,20 @@ export function ReservationForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<ReservationValues>({
-    resolver: zodResolver(reservationSchema),
+    resolver: zodResolver(reservationSchema(hours)),
     defaultValues: {
       nama: "",
-      whatsapp: "",
       tanggal: "",
       jam: "",
-      jumlahOrang: 2,
       catatan: "",
     },
   });
+
+  const tanggalValue = useWatch({ control, name: "tanggal" });
+  const tanggalDisplay = formatDateShort(tanggalValue ?? "");
 
   const onSubmit = (values: ReservationValues) => {
     const message = buildReservationMessage(values);
@@ -47,27 +49,95 @@ export function ReservationForm() {
   };
 
   return (
-    <div className="rounded-[2rem] border border-white/35 bg-cream-soft p-5 text-espresso shadow-soft sm:p-7 lg:p-8">
-      <div className="mb-6">
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-caramel-dark">
-          Form reservasi
-        </p>
-        <h3 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-[-0.025em]">
-          Kabarin rencana datangmu.
-        </h3>
-        <p className="mt-2 text-sm leading-6 text-espresso/60">
-          Isi detailnya, lalu lanjutkan pengiriman lewat WhatsApp admin.
-        </p>
-      </div>
+    <div className="rounded-[2rem] border border-espresso/10 bg-white p-5 text-espresso shadow-soft sm:p-6">
+      <p className="mb-3 text-[14px] font-bold tracking-[-0.01em] text-espresso lg:text-[16px]">
+        Form Reservasi
+      </p>
 
       <form
         ref={formRef}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, () => setLastWhatsAppUrl(null))}
         noValidate
-        className="space-y-5"
+        className="space-y-3.5"
       >
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="nama" label="Nama" error={errors.nama?.message}>
+        <div className="grid grid-cols-2 gap-3">
+          <Field
+            id="tanggal"
+            label="Tanggal"
+            error={errors.tanggal?.message}
+            className="min-w-0"
+          >
+            <div className="group/date relative rounded-2xl focus-within:ring-2 focus-within:ring-espresso/15">
+              <Input
+                id="tanggal-display"
+                type="text"
+                inputMode="none"
+                placeholder="dd/mm/yyyy"
+                value={tanggalDisplay}
+                readOnly
+                tabIndex={-1}
+                aria-hidden="true"
+                aria-invalid={Boolean(errors.tanggal)}
+                className="pointer-events-none pr-11 group-hover/date:border-espresso/55 group-focus-within/date:border-espresso/65"
+              />
+              <Input
+                id="tanggal"
+                type="date"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                aria-invalid={Boolean(errors.tanggal)}
+                aria-describedby={errors.tanggal ? "tanggal-error" : undefined}
+                onClick={(event) => {
+                  const input = event.currentTarget;
+
+                  if (typeof input.showPicker === "function") {
+                    try {
+                      input.showPicker();
+                    } catch {
+                      input.focus();
+                    }
+                  }
+                }}
+                {...register("tanggal")}
+              />
+              <RiCalendarEventLine
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-espresso/70"
+              />
+            </div>
+          </Field>
+
+          <Field
+            id="jam"
+            label="Jam kedatangan"
+            error={errors.jam?.message}
+            className="min-w-0"
+          >
+            <div className="relative">
+              <Input
+                id="jam"
+                type="text"
+                autoComplete="off"
+                placeholder={start.replace(":", ".")}
+                className="min-w-0 pr-11"
+                aria-invalid={Boolean(errors.jam)}
+                aria-describedby={errors.jam ? "jam-error" : undefined}
+                {...register("jam")}
+              />
+              <RiTimeLine
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-espresso/70"
+              />
+            </div>
+          </Field>
+        </div>
+
+        <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[minmax(0,1fr)_160px]">
+          <Field
+            id="nama"
+            label="Nama"
+            error={errors.nama?.message}
+            className="min-w-0"
+          >
             <Input
               id="nama"
               type="text"
@@ -80,81 +150,35 @@ export function ReservationForm() {
           </Field>
 
           <Field
-            id="whatsapp"
-            label="Nomor WhatsApp"
-            error={errors.whatsapp?.message}
-          >
-            <Input
-              id="whatsapp"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="08xxxxxxxxxx"
-              aria-invalid={Boolean(errors.whatsapp)}
-              aria-describedby={errors.whatsapp ? "whatsapp-error" : undefined}
-              {...register("whatsapp")}
-            />
-          </Field>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="tanggal" label="Tanggal" error={errors.tanggal?.message}>
-            <Input
-              id="tanggal"
-              type="date"
-              aria-invalid={Boolean(errors.tanggal)}
-              aria-describedby={errors.tanggal ? "tanggal-error" : undefined}
-              {...register("tanggal")}
-            />
-          </Field>
-
-          <Field
-            id="jam"
-            label="Jam kedatangan"
-            error={errors.jam?.message}
-            hint="Pilih antara 10.00–21.30 WIB."
-          >
-            <Input
-              id="jam"
-              type="time"
-              min="10:00"
-              max="21:30"
-              step={1800}
-              aria-invalid={Boolean(errors.jam)}
-              aria-describedby={errors.jam ? "jam-error" : "jam-hint"}
-              {...register("jam")}
-            />
-          </Field>
-        </div>
-
-        <Field
-          id="jumlahOrang"
-          label="Jumlah orang"
-          error={errors.jumlahOrang?.message}
-        >
-          <Input
             id="jumlahOrang"
-            type="number"
-            min={1}
-            inputMode="numeric"
-            aria-invalid={Boolean(errors.jumlahOrang)}
-            aria-describedby={
-              errors.jumlahOrang ? "jumlahOrang-error" : undefined
-            }
-            {...register("jumlahOrang", { valueAsNumber: true })}
-          />
-        </Field>
+            label="Jumlah orang"
+            error={errors.jumlahOrang?.message}
+            className="min-w-0"
+          >
+            <Input
+              id="jumlahOrang"
+              type="number"
+              min={4}
+              inputMode="numeric"
+              placeholder="4"
+              aria-invalid={Boolean(errors.jumlahOrang)}
+              aria-describedby={
+                errors.jumlahOrang ? "jumlahOrang-error" : undefined
+              }
+              {...register("jumlahOrang", { valueAsNumber: true })}
+            />
+          </Field>
+        </div>
 
         <Field
           id="catatan"
           label="Catatan"
           optional
           error={errors.catatan?.message}
-          hint="Contoh: butuh meja untuk 6 orang atau request area tertentu."
         >
           <Textarea
             id="catatan"
-            rows={3}
+            rows={2}
             placeholder="Tulis catatan tambahan kalau ada..."
             aria-invalid={Boolean(errors.catatan)}
             aria-describedby={
@@ -165,29 +189,24 @@ export function ReservationForm() {
         </Field>
 
         <Button type="submit" size="lg" className="w-full">
-          <Send className="h-4 w-4" />
-          Lanjutkan ke WhatsApp Admin
+          <RiSendPlaneLine className="h-4 w-4" />
+          Teruskan ke WhatsApp Admin
         </Button>
-
-        <p className="text-center text-xs leading-5 text-espresso/52">
-          Dengan mengirim form, kamu akan diarahkan ke WhatsApp admin. Data
-          hanya dipakai untuk konfirmasi reservasi.
-        </p>
 
         {lastWhatsAppUrl ? (
           <div
             role="status"
-            className="rounded-2xl border border-caramel/25 bg-caramel/10 px-4 py-3 text-sm leading-6 text-espresso/75"
+            className="rounded-2xl border border-espresso/15 bg-cream px-4 py-3 text-[14px] leading-6 text-espresso/80 lg:text-[16px] lg:leading-7"
           >
             WhatsApp seharusnya terbuka di tab baru. Kalau tidak terbuka,{" "}
             <a
               href={lastWhatsAppUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-maroon underline decoration-maroon/30 underline-offset-4 hover:decoration-maroon"
+              className="inline-flex items-center gap-1 font-bold text-espresso underline decoration-espresso/30 underline-offset-4 hover:decoration-espresso"
             >
               klik di sini
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <RiArrowRightUpLine className="h-3.5 w-3.5" />
             </a>
             .
           </div>

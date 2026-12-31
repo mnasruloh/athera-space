@@ -1,5 +1,26 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Local reference images. Keep assets used by the site.
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[sS][vV][gG]
+*.[gG][iI][fF]
+*.[aA][vV][iI][fF]
+*.[iI][cC][oO]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+!/app/**
+!/public/**
+
+# Local documents
+*.[pP][dD][fF]
+*.[mM][dD]
+
 # dependencies
 /node_modules
 /.pnp
@@ -32,6 +53,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

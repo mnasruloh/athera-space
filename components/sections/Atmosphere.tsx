@@ -1,112 +1,99 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { outdoorPhoto, roomPhotos } from "@/data/facilities";
-import { Badge } from "@/components/ui/Badge";
-import { buttonStyles } from "@/components/ui/Button";
+import {
+  RiDoorOpenLine,
+  RiFireLine,
+  RiForbidLine,
+  RiMoonClearLine,
+  RiPlugLine,
+  RiPushpinLine,
+  RiTreeLine,
+  RiWifiLine,
+  RiWindyLine,
+} from "@remixicon/react";
+import { facilities } from "@/data/facilities";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { FacilityIcon, RoomPhoto } from "@/types";
 
-export function Atmosphere() {
+const facilityIcons = {
+  wind: RiWindyLine,
+  "cigarette-off": RiForbidLine,
+  cigarette: RiFireLine,
+  trees: RiTreeLine,
+  wifi: RiWifiLine,
+  plug: RiPlugLine,
+  toilet: RiDoorOpenLine,
+  mushola: RiMoonClearLine,
+} satisfies Record<FacilityIcon, typeof RiWindyLine>;
+
+export function Atmosphere({ photos }: { photos: RoomPhoto[] }) {
   return (
-    <section id="suasana" className="bg-cream px-3 py-6 sm:px-5 sm:py-8 lg:py-10">
-      <div className="paper-grain paper-grain-dark relative mx-auto max-w-[1480px] overflow-hidden rounded-[2.5rem] bg-espresso px-5 py-16 text-cream-soft sm:rounded-[3rem] sm:px-10 sm:py-20 lg:px-14 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 -top-24 h-96 w-96 rounded-full bg-caramel/14 blur-3xl"
+    <section
+      id="suasana"
+      className="relative overflow-hidden bg-espresso py-[70px] text-cream sm:py-[86px] lg:py-[92px]"
+    >
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="Ruangan Kita"
+          eyebrowIcon={<RiPushpinLine className="h-3.5 w-3.5 lg:h-4 lg:w-4" />}
+          title="Didesain untuk kebutuhan dan kenyamananmu."
+          description="Mau fokus nugas, ngobrol bareng, atau cari udara segar, semuanya ada tempatnya."
+          tone="light"
+          className="max-w-none"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-maroon/60 blur-3xl"
-        />
 
-        <div className="relative mx-auto max-w-7xl">
-          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              eyebrow="Suasana & Ruang"
-              title="Pilih sudut favoritmu."
-              description="Empat area dengan karakter berbeda. Mau fokus nugas, ngobrol serius, atau sekadar lihat keluar sebentar—semuanya ada tempatnya."
-              tone="light"
-              className="max-w-2xl"
-            />
-            <p className="hidden max-w-xs text-sm leading-6 text-cream-soft/55 lg:block">
-              Indoor ber-AC, pilihan area smoking dan non-smoking, sampai area
-              outdoor yang bikin betah.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5 lg:mt-14">
-            {roomPhotos.map((room, index) => (
-              <Reveal key={room.id} className="h-full">
-                <article className="group relative h-full min-h-[380px] overflow-hidden rounded-[2rem] border border-cream-soft/10 bg-cream-soft/5 sm:min-h-[440px] lg:min-h-[500px]">
-                  <Image
-                    src={room.image}
-                    alt={room.alt}
-                    fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 32vw, 30vw"
-                    className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/28 to-transparent" />
-                  <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5">
-                    <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-cream-soft/25 bg-espresso/35 px-2.5 text-[0.68rem] font-bold tracking-[0.16em] text-cream-soft backdrop-blur">
-                      0{index + 1}
-                    </span>
-                    <Badge variant="outlineLight" className="normal-case tracking-[0.08em]">
-                      {room.label}
-                    </Badge>
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <h3 className="font-display text-[1.65rem] font-semibold leading-tight tracking-[-0.02em] text-cream-soft">
-                      {room.label}
-                    </h3>
-                    <p className="mt-2 max-w-xs text-sm leading-6 text-cream-soft/72">
-                      {room.caption}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="mt-5">
-            <article className="group relative overflow-hidden rounded-[2rem] border border-cream-soft/10 sm:rounded-[2.25rem]">
-              <div className="relative aspect-[4/3] sm:aspect-[16/8] lg:aspect-[16/6]">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-4">
+          {photos.map((room, index) => (
+            <Reveal key={room.id} className="h-full">
+              <article className="group relative h-full min-h-[380px] overflow-hidden rounded-[2rem] border border-cream/10 bg-espresso shadow-card sm:min-h-[420px] lg:min-h-[470px]">
                 <Image
-                  src={outdoorPhoto.image}
-                  alt={outdoorPhoto.alt}
+                  src={room.image}
+                  unoptimized={room.image.startsWith("/media/")}
+                  alt={room.alt}
                   fill
-                  sizes="(max-width: 1024px) 95vw, 90vw"
-                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
+                  quality={90}
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/72 to-espresso/10" />
-              </div>
-              <div className="absolute inset-0 flex items-end p-6 sm:items-center sm:p-10 lg:p-14">
-                <div className="max-w-lg">
-                  <Badge variant="outlineLight">Outdoor</Badge>
-                  <h3 className="mt-4 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.025em] text-cream-soft sm:text-4xl lg:text-5xl">
-                    Mampir dari luar juga betah.
-                  </h3>
-                  <p className="mt-3 max-w-md text-sm leading-6 text-cream-soft/68 sm:text-base">
-                    Parkir luas dan akses gampang dari Jl. Prof. Dr. Suharso.
-                    Begitu masuk, suasana hangatnya langsung terasa.
-                  </p>
-                  <Link
-                    href="#lokasi"
-                    className={buttonStyles({
-                      variant: "outlineLight",
-                      size: "md",
-                      className: "mt-6",
-                    })}
-                  >
-                    <MapPin className="h-4 w-4" />
-                    Lihat lokasi
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/28 to-transparent" />
+                <div className="absolute inset-x-0 top-0 flex items-center p-4 sm:p-5">
+                  <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-cream/25 bg-espresso/50 px-2.5 text-[14px] font-bold tracking-[0.14em] text-cream backdrop-blur lg:text-[16px]">
+                    0{index + 1}
+                  </span>
                 </div>
-              </div>
-            </article>
-          </Reveal>
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <h3 className="font-display text-[18px] font-semibold leading-tight tracking-[-0.02em] text-cream lg:text-[20px]">
+                    {room.label}
+                  </h3>
+                  <p className="mt-2 max-w-xs text-[14px] leading-6 text-cream/70 lg:text-[16px] lg:leading-7">
+                    {room.caption}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
+
+        <ul className="mt-8 grid grid-cols-3 gap-2 min-[390px]:grid-cols-[repeat(3,minmax(max-content,1fr))] sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 lg:mt-10 lg:gap-3">
+          {facilities.map((facility) => {
+            const Icon = facilityIcons[facility.icon];
+
+            return (
+              <li
+                key={facility.label}
+                className="flex items-center gap-1.5 rounded-2xl border border-cream/20 px-2 py-2 text-[14px] font-semibold leading-5 text-cream/85 max-[389px]:flex-col max-[389px]:items-start min-[375px]:px-2.5 sm:inline-flex sm:gap-2 sm:rounded-full sm:px-3 sm:leading-none lg:px-3.5 lg:text-[16px]"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="min-[390px]:whitespace-nowrap">{facility.label}</span>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="mt-6 w-full max-w-none text-[16px] leading-7 text-cream/70 lg:text-[18px] lg:leading-8">
+          Buat kamu mahasiswa atau pekerja WFC, fasilitas di atas cukup membantu
+          kenyamanan kamu, bukan? Tenang aja!
+        </p>
       </div>
     </section>
   );

@@ -2,42 +2,41 @@ import type { Facility, RoomPhoto } from "@/types";
 
 export const facilities: Facility[] = [
   { label: "Indoor ber-AC", icon: "wind" },
-  { label: "Area non-smoking", icon: "cigarette-off" },
-  { label: "Area smoking", icon: "cigarette" },
-  { label: "Area outdoor", icon: "trees" },
+  { label: "Outdoor", icon: "trees" },
   { label: "WiFi", icon: "wifi" },
   { label: "Colokan listrik", icon: "plug" },
-  { label: "Parkir luas", icon: "car" },
+  { label: "Toilet", icon: "toilet" },
+  { label: "Mushola", icon: "mushola" },
 ];
 
 export const roomPhotos: RoomPhoto[] = [
   {
-    id: "non-smoke",
-    label: "Non-Smoke Area",
-    caption: "Indoor ber-AC dengan bangku panjang dan meja kayu.",
-    image: "/images/rooms/non-smoke-area.webp",
-    alt: "Area non-smoking Athera Space dengan sofa cokelat, meja kayu, dan dinding keramik putih.",
+    id: "front",
+    label: "Front Area",
+    caption:
+      "Ruangan non-smoke sebelah kasir dari pintu masuk yang cocok buat mampir sejenak tanpa berlama-lama.",
+    image: "/images/rooms/01-front-area.webp",
+    alt: "Front Area non-smoke Athera Space dengan sofa cokelat, meja kayu, dan dinding keramik putih.",
   },
   {
     id: "side",
     label: "Side Area",
-    caption: "Sudut tenang untuk nugas atau ngobrol santai.",
-    image: "/images/rooms/side-area.webp",
-    alt: "Area side Athera Space dengan meja dan kursi kayu serta pendingin ruangan.",
+    caption: "Ruangan samping tepat di belakang sebelah kiri yang cocok buat nugas atau ngobrol santai.",
+    image: "/images/rooms/02-side-area.webp",
+    alt: "Side Area non-smoke Athera Space dengan meja dan kursi kayu serta pendingin ruangan.",
+  },
+  {
+    id: "indoor-smoke",
+    label: "Indoor Smoke Area",
+    caption: "Ruangan indoor di samping kanan front area yang cocok buat introvert/butuh ketenangan.",
+    image: "/images/rooms/03-indoor-smoke-area.webp",
+    alt: "Indoor Smoke Area Athera Space ber-AC dengan meja kayu, bangku panjang, dan partisi kaca.",
   },
   {
     id: "smoke",
-    label: "Smoke Area",
-    caption: "Ruang khusus merokok dengan mural dan sirkulasi udara.",
-    image: "/images/rooms/smoke-area.webp",
-    alt: "Area smoking Athera Space dengan meja kayu dan mural orang sedang mengobrol.",
+    label: "Outdoor Smoke Area",
+    caption: "Ruangan outdoor tepat lurus di belakang yang cocok untuk kebebasan sambil menghirup udara alami.",
+    image: "/images/rooms/04-outdoor-smoke-area.webp",
+    alt: "Outdoor Smoke Area Athera Space dengan mural art dan meja kayu.",
   },
 ];
-
-export const outdoorPhoto: RoomPhoto = {
-  id: "outdoor",
-  label: "Outdoor",
-  caption: "Tampak depan Athera Space di Jl. Prof. Dr. Suharso.",
-  image: "/images/rooms/outdoor.webp",
-  alt: "Tampak depan Athera Space dengan signage athera by TemanNongkrong dan area kaca lebar.",
-};

@@ -1,20 +1,21 @@
 import { z } from "zod";
 import { getTodayInputValue } from "@/lib/format";
 
-const phoneRegex = /^(?:\+62|62|0)8[1-9][0-9]{6,11}$/;
+type Hours = { opens: string; closes: string };
 
-export const reservationSchema = z.object({
+export function reservationWindow(hours: Hours) {
+  return { start: hours.opens, end: hours.closes !== "00:00" && hours.closes < "18:00" ? hours.closes : "18:00" };
+}
+
+export function reservationSchema(hours: Hours) {
+  const { start, end } = reservationWindow(hours);
+  return z.object({
   nama: z
     .string()
     .trim()
-    .min(2, "Nama minimal 2 karakter.")
+    .min(1, "Nama wajib diisi.")
+    .min(3, "Nama minimal 3 karakter.")
     .max(80, "Nama maksimal 80 karakter."),
-  whatsapp: z
-    .string()
-    .trim()
-    .refine((value) => phoneRegex.test(value.replace(/[\s-]/g, "")), {
-      message: "Masukkan nomor WhatsApp yang valid, contoh 081234567890.",
-    }),
   tanggal: z
     .string()
     .min(1, "Pilih tanggal reservasi.")
@@ -26,44 +27,26 @@ export const reservationSchema = z.object({
     }),
   jam: z
     .string()
-    .min(1, "Pilih jam kedatangan.")
-    .refine((value) => value >= "10:00" && value <= "21:30", {
-      message: "Pilih jam antara 10.00 dan 21.30 WIB.",
-    }),
+    .trim()
+    .min(1, "Isi jam kedatangan.")
+    .regex(
+      /^(?:0\d|1\d|2[0-3])[:.][0-5]\d$/,
+      "Format jam HH.MM atau HH:MM.",
+    )
+    .refine((value) => {
+      const normalized = value.replace(".", ":");
+      return normalized >= start && normalized <= end;
+    }, start > end ? "Reservasi via form tidak tersedia pada jam buka saat ini." : `Jam reservasi antara ${start.replace(":", ".")} dan ${end.replace(":", ".")} WIB.`),
   jumlahOrang: z
     .number({ error: "Jumlah orang wajib diisi dengan angka." })
     .int("Jumlah orang harus berupa angka bulat.")
-    .min(1, "Minimal 1 orang."),
+    .min(4, "Minimal 4 orang."),
   catatan: z
     .string()
     .trim()
     .max(300, "Catatan maksimal 300 karakter.")
     .optional(),
-});
+  });
+}
 
-export type ReservationValues = z.infer<typeof reservationSchema>;
-
-export const feedbackSchema = z.object({
-  nama: z
-    .string()
-    .trim()
-    .min(2, "Nama minimal 2 karakter.")
-    .max(80, "Nama maksimal 80 karakter."),
-  kontak: z
-    .string()
-    .trim()
-    .max(120, "Kontak maksimal 120 karakter.")
-    .optional(),
-  rating: z
-    .number()
-    .int("Pilih rating 1–5.")
-    .min(1, "Pilih rating 1–5.")
-    .max(5, "Pilih rating 1–5."),
-  pesan: z
-    .string()
-    .trim()
-    .min(10, "Pesan minimal 10 karakter.")
-    .max(1000, "Pesan maksimal 1.000 karakter."),
-});
-
-export type FeedbackSchemaValues = z.infer<typeof feedbackSchema>;
+export type ReservationValues = z.infer<ReturnType<typeof reservationSchema>>;

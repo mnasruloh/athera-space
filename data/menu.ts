@@ -1,12 +1,24 @@
 import type { MenuGroup, MenuItem } from "@/types";
 
+export const nasiGorengKatsuPhoto = {
+  id: "nasi-goreng-katsu",
+  name: "Nasi Goreng Katsu",
+  image: "/images/menu/nasi-goreng-katsu.webp",
+  alt: "Nasi Goreng Katsu Athera Space dengan selada dan coleslaw",
+};
+
+export const iceChocolatePhoto = {
+  id: "ice-chocolate",
+  name: "Ice Chocolate",
+  image: "/images/menu/ice-chocolate.webp",
+  alt: "Ice Chocolate dalam cup Athera Space",
+};
+
 export const menuGroups: MenuGroup[] = [
   {
     id: "food",
     label: "Food",
-    eyebrow: "Dari dapur Athera",
-    description:
-      "Menu berat, roti bakar, Indomie, dan camilan yang bikin betah berlama-lama.",
+    note: "Dari menu utama sampai camilan ada semuanya.",
     categories: [
       {
         id: "main-course",
@@ -17,7 +29,7 @@ export const menuGroups: MenuGroup[] = [
             name: "Nasi Goreng Katsu",
             description: "Nasi goreng dengan chicken katsu renyah.",
             price: 28000,
-            image: "/images/menu/nasi-goreng-katsu.webp",
+            image: nasiGorengKatsuPhoto.image,
           },
           {
             id: "nasi-chicken-teriyaki",
@@ -37,14 +49,12 @@ export const menuGroups: MenuGroup[] = [
             name: "Ricebowl Beef Bulgogi",
             description: "Beef bulgogi dengan saus manis gurih.",
             price: 33000,
-            image: "/images/menu/rice-bowl-bulgogi.webp",
           },
           {
             id: "ricebowl-beef-blackpepper",
             name: "Ricebowl Beef Blackpepper",
-            description: "Daging sapi low fat dengan saus lada hitam.",
+            description: "Sapi low fat dengan saus lada hitam.",
             price: 36000,
-            image: "/images/menu/rice-bowl-blackpaper.webp",
             bestSeller: true,
           },
           {
@@ -52,7 +62,6 @@ export const menuGroups: MenuGroup[] = [
             name: "Ricebowl Chicken Sambal Matah",
             description: "Ayam crispy dengan sambal matah segar.",
             price: 28000,
-            image: "/images/menu/rice-bowl-sambel-ayam-matah.webp",
             bestSeller: true,
           },
           {
@@ -60,7 +69,6 @@ export const menuGroups: MenuGroup[] = [
             name: "Ricebowl Chicken Asam Manis",
             description: "Ayam crispy dengan saus asam manis.",
             price: 26000,
-            image: "/images/menu/rice-bowl-ayam-asam-manis.webp",
           },
           {
             id: "chicken-steak",
@@ -79,14 +87,12 @@ export const menuGroups: MenuGroup[] = [
             name: "Spaghetti Bolognese",
             description: "Spaghetti dengan saus daging cincang gurih.",
             price: 36000,
-            image: "/images/menu/spaghetti-bolognese.webp",
           },
           {
             id: "fettuccine-alfredo",
             name: "Fettuccine Alfredo",
             description: "Pasta creamy dengan chicken steak.",
             price: 40000,
-            image: "/images/menu/fettuccine-alfredo.webp",
             bestSeller: true,
           },
         ],
@@ -138,7 +144,6 @@ export const menuGroups: MenuGroup[] = [
             name: "Roti Bakar Cokelat",
             description: "Roti panggang dengan cokelat lumer.",
             price: 18000,
-            image: "/images/menu/roti-bakar-coklat.webp",
             bestSeller: true,
           },
           {
@@ -192,9 +197,8 @@ export const menuGroups: MenuGroup[] = [
           {
             id: "athera-platter",
             name: "Athera Platter",
-            description: "Kombinasi karaage, kentang, onion ring, dan sosis.",
+            description: "Karaage, kentang & sosis.",
             price: 40000,
-            image: "/images/menu/athera-platter.webp",
             bestSeller: true,
           },
           {
@@ -215,7 +219,6 @@ export const menuGroups: MenuGroup[] = [
             name: "French Fries",
             description: "Kentang goreng renyah dan gurih.",
             price: 18000,
-            image: "/images/menu/french-fries.webp",
           },
           {
             id: "french-fries-with-sosis",
@@ -268,7 +271,7 @@ export const menuGroups: MenuGroup[] = [
           {
             id: "telur",
             name: "Telur",
-            description: "Pilihan: rebus, ceplok, atau dadar.",
+            description: "Rebus, ceplok, dadar, dan matang atau 1/2 matang.",
             price: 5000,
           },
           {
@@ -296,10 +299,7 @@ export const menuGroups: MenuGroup[] = [
   {
     id: "drink",
     label: "Drink",
-    eyebrow: "Secangkir suasana",
-    description:
-      "Dari kopi hangat sampai mocktail segar, ada teman untuk setiap obrolan.",
-    priceNote: "Coffee, Non Coffee, dan Tea tersedia dalam ukuran M / L.",
+    note: "Coffee, Non Coffee, dan Tea tersedia dalam size M/L.",
     categories: [
       {
         id: "hot-drink",
@@ -457,6 +457,7 @@ export const menuGroups: MenuGroup[] = [
             name: "Ice Chocolate",
             description: "Cokelat dingin yang manis dan creamy.",
             prices: { M: 20000, L: 26000 },
+            image: iceChocolatePhoto.image,
             bestSeller: true,
           },
           {
@@ -471,7 +472,6 @@ export const menuGroups: MenuGroup[] = [
             name: "Ice Taro Latte",
             description: "Taro susu dengan manis yang pas.",
             prices: { M: 22000, L: 28000 },
-            image: "/images/menu/ice-taro-latte.webp",
           },
           {
             id: "ice-red-velvet",
@@ -539,7 +539,6 @@ export const menuGroups: MenuGroup[] = [
             name: "Lychee Tea Boba",
             description: "Teh lychee dengan popping boba.",
             prices: { M: 22000, L: 28000 },
-            image: "/images/menu/lychee-tea-boba.webp",
             bestSeller: true,
           },
           {
@@ -600,24 +599,3 @@ export const allMenuItems: MenuItem[] = menuGroups.flatMap((group) =>
 export const bestSellerItems: MenuItem[] = allMenuItems.filter(
   (item) => item.bestSeller && item.image,
 );
-
-export const heroProducts = [
-  {
-    id: "ice-taro-latte",
-    name: "Ice Taro Latte",
-    image: "/images/menu/ice-taro-latte.webp",
-    alt: "Ice Taro Latte Athera Space",
-  },
-  {
-    id: "lychee-tea-boba",
-    name: "Lychee Tea Boba",
-    image: "/images/menu/lychee-tea-boba.webp",
-    alt: "Lychee Tea Boba Athera Space",
-  },
-  {
-    id: "athera-platter",
-    name: "Athera Platter",
-    image: "/images/menu/athera-platter.webp",
-    alt: "Athera Platter Athera Space",
-  },
-];

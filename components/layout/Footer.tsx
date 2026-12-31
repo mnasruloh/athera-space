@@ -1,143 +1,109 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
-import { navLinks, siteConfig } from "@/data/site";
+import {
+  RiInstagramLine,
+  RiMapPinLine,
+  RiTiktokFill,
+  RiTimeLine,
+} from "@remixicon/react";
+import { siteConfig } from "@/data/site";
 import { CurrentYear } from "@/components/layout/CurrentYear";
 
-const footerLinkClass =
-  "inline-flex items-center gap-1.5 text-sm text-cream-soft/72 transition hover:text-cream-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel rounded-sm";
+const footerHeadingClass =
+  "text-[14px] font-bold leading-5 text-white lg:text-[16px] lg:leading-6";
 
-export function Footer() {
+const footerTextClass =
+  "text-[14px] leading-5 text-cream/65 lg:text-[16px] lg:leading-6";
+
+const socialLinkClass =
+  "inline-flex items-center gap-2 text-[14px] font-semibold leading-5 text-cream/70 transition hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-4 focus-visible:ring-offset-espresso rounded-sm lg:text-[16px] lg:leading-6";
+
+const locationIconClass = "mt-0.5 size-4 shrink-0 text-cream/65 lg:mt-1";
+const socialIconClass = "size-4 shrink-0 translate-y-px text-cream/65";
+
+export function Footer({ hours = siteConfig.hours }: { hours?: { opens: string; closes: string } }) {
+  const closing = hours.closes === "00:00" ? "24.00" : hours.closes.replace(":", ".");
+  const time = `${hours.opens.replace(":", ".")}–${closing} WIB`;
   return (
-    <footer className="paper-grain paper-grain-dark relative overflow-hidden bg-espresso text-cream-soft">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-28 -top-36 h-96 w-96 rounded-full bg-caramel/12 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-maroon/35 blur-3xl"
-      />
-
+    <footer className="relative overflow-hidden bg-espresso text-cream">
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.7fr_1fr_1.1fr]">
-          <div className="max-w-md">
-            <Link href="/#beranda" className="inline-flex flex-col leading-none">
-              <span className="font-display text-4xl font-semibold lowercase tracking-[-0.045em] text-cream-soft">
-                athera
-              </span>
-              <span className="mt-1.5 text-[0.62rem] font-bold uppercase tracking-[0.24em] text-cream-soft/55">
-                by TemanNongkrong
-              </span>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.65fr_1.1fr_0.7fr] lg:gap-12">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link href="/#beranda" className="inline-flex">
+              <Image
+                src="/images/brand/logo-white.png"
+                alt="Athera Space by TemanNongkrong"
+                width={1400}
+                height={465}
+                quality={90}
+                sizes="96px"
+                className="h-8 w-auto"
+              />
             </Link>
-            <p className="mt-6 font-display text-2xl font-medium leading-snug text-cream-soft/90">
-              {siteConfig.tagline}
+            <p className="mt-6 font-display text-[14px] font-normal leading-snug text-white lg:text-[20px] lg:text-cream">
+              {siteConfig.tagline}.
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-cream-soft/62">
-              Ruang hangat di Purwokerto untuk berkumpul, berkarya, dan
-              melepas penat.
+            <p className="mt-4 text-[14px] text-cream/50 lg:text-[16px]">
+              Dibuat di Purwokerto © <CurrentYear />.
             </p>
           </div>
 
           <div>
-            <h2 className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-caramel">
-              Jelajahi
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={footerLinkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/#reservasi" className={footerLinkClass}>
-                  Reservasi
-                </Link>
-              </li>
-            </ul>
+            <p className={footerHeadingClass}>Lokasi dan Jam Buka</p>
+            <div className="mt-4 flex flex-col gap-4">
+              <div className="flex items-start gap-2.5">
+                <RiMapPinLine
+                  aria-hidden="true"
+                  className={locationIconClass}
+                />
+                <p className={footerTextClass}>
+                  <a
+                    href={siteConfig.maps.searchUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-sm underline-offset-4 transition hover:text-cream hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+                  >
+                    {siteConfig.address.full}
+                  </a>
+                </p>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <RiTimeLine
+                  aria-hidden="true"
+                  className={locationIconClass}
+                />
+                <p className={footerTextClass}>
+                  {siteConfig.hours.label}, {time}
+                </p>
+              </div>
+            </div>
           </div>
 
           <div>
-            <h2 className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-caramel">
-              Kunjungi
-            </h2>
-            <ul className="mt-5 space-y-4 text-sm leading-6 text-cream-soft/72">
-              <li className="flex gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-caramel" />
-                <a
-                  href={siteConfig.maps.searchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={footerLinkClass}
-                >
-                  {siteConfig.address.full}
-                </a>
-              </li>
-              <li className="flex gap-3">
-                <Clock className="mt-1 h-4 w-4 shrink-0 text-caramel" />
-                <span>
-                  {siteConfig.hours.label}
-                  <br />
-                  {siteConfig.hours.time}
-                </span>
-              </li>
-            </ul>
+            <p className={footerHeadingClass}>Sosial Media</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 lg:flex-col lg:items-start lg:gap-x-0 lg:gap-y-3">
+              <a
+                href={siteConfig.socials.instagram.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Instagram ${siteConfig.socials.instagram.label} ${siteConfig.socials.instagram.handle}`}
+                className={socialLinkClass}
+              >
+                <RiInstagramLine aria-hidden="true" className={socialIconClass} />
+                {siteConfig.socials.instagram.handle}
+              </a>
+              <a
+                href={siteConfig.socials.tiktok.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`TikTok ${siteConfig.socials.tiktok.label} ${siteConfig.socials.tiktok.handle}`}
+                className={socialLinkClass}
+              >
+                <RiTiktokFill aria-hidden="true" className={socialIconClass} />
+                {siteConfig.socials.tiktok.handle}
+              </a>
+            </div>
           </div>
-
-          <div>
-            <h2 className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-caramel">
-              Terhubung
-            </h2>
-            <ul className="mt-5 space-y-3">
-              <li>
-                <a
-                  href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={footerLinkClass}
-                >
-                  WhatsApp {siteConfig.contact.whatsappDisplay}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.socials.instagram.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={footerLinkClass}
-                >
-                  Instagram {siteConfig.socials.instagram.handle}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.socials.tiktok.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={footerLinkClass}
-                >
-                  TikTok {siteConfig.socials.tiktok.handle}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
-            </ul>
-            <p className="mt-7 text-xs leading-5 text-cream-soft/45">
-              Parkir luas · Indoor ber-AC · Area outdoor
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col gap-3 border-t border-cream-soft/12 pt-6 text-xs text-cream-soft/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CurrentYear fallback={2026} /> {siteConfig.name}. All rights
-            reserved.
-          </p>
-          <p>
-            {siteConfig.byline} · Dibuat dengan hangat di Purwokerto.
-          </p>
         </div>
       </div>
     </footer>

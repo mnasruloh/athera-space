@@ -11,6 +11,7 @@ export type MenuItem = {
   prices?: MenuPriceMap;
   image?: string;
   bestSeller?: boolean;
+  available?: boolean;
 };
 
 export type MenuCategory = {
@@ -24,16 +25,15 @@ export type MenuGroupId = "food" | "drink";
 export type MenuGroup = {
   id: MenuGroupId;
   label: string;
-  eyebrow: string;
-  description: string;
   categories: MenuCategory[];
-  priceNote?: string;
+  note?: string;
 };
 
 export type Review = {
   name: string;
   quote: string;
   source: string;
+  avatar: string;
 };
 
 export type FacilityIcon =
@@ -43,7 +43,8 @@ export type FacilityIcon =
   | "trees"
   | "wifi"
   | "plug"
-  | "car";
+  | "toilet"
+  | "mushola";
 
 export type Facility = {
   label: string;
@@ -56,11 +57,4 @@ export type RoomPhoto = {
   caption: string;
   image: string;
   alt: string;
-};
-
-export type FeedbackValues = {
-  nama: string;
-  kontak?: string;
-  rating: number;
-  pesan: string;
 };

@@ -8,12 +8,16 @@ function getClientYear() {
   return new Date().getFullYear();
 }
 
-export function CurrentYear({ fallback }: { fallback: number }) {
-  const year = useSyncExternalStore(
+function getServerYear() {
+  return null;
+}
+
+export function CurrentYear() {
+  const year = useSyncExternalStore<number | null>(
     subscribe,
     getClientYear,
-    () => fallback,
+    getServerYear,
   );
 
-  return <>{year}</>;
+  return <>{year ?? ""}</>;
 }

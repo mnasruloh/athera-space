@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
 
-type BadgeVariant = "soft" | "maroon" | "cream" | "outlineLight";
+type BadgeVariant = "soft" | "espresso" | "outlineLight";
 
 type BadgeProps = {
   children: ReactNode;
@@ -10,10 +10,9 @@ type BadgeProps = {
 };
 
 const variantStyles: Record<BadgeVariant, string> = {
-  soft: "border-caramel/25 bg-caramel/15 text-espresso",
-  maroon: "border-maroon/20 bg-maroon text-cream-soft",
-  cream: "border-espresso/10 bg-cream-soft text-espresso",
-  outlineLight: "border-cream-soft/30 bg-cream-soft/5 text-cream-soft",
+  soft: "border-espresso bg-espresso text-cream",
+  espresso: "border-espresso bg-espresso text-cream",
+    outlineLight: "border-cream bg-cream text-espresso",
 };
 
 export function Badge({
@@ -24,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em]",
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[14px] font-semibold uppercase tracking-[0.12em] leading-none lg:text-[16px]",
         variantStyles[variant],
         className,
       )}
