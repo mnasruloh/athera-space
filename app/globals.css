@@ -33,6 +33,10 @@ body {
   overflow-x: clip;
 }
 
+iframe#nl-badge-frame {
+  display: none !important;
+}
+
 @media (min-width: 1024px) {
   body {
     font-size: 18px;
